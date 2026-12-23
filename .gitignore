@@ -1,0 +1,113 @@
+# =============================================================================
+# Customer Churn Prediction — .gitignore
+# =============================================================================
+
+# ----- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+pytestdebug.log
+
+# ----- Virtual environments --------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ----- Jupyter ---------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ----- IDEs and editors ------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ----- Streamlit -------------------------------------------------------------
+.streamlit/secrets.toml
+
+# ----- Environment variables and secrets ------------------------------------
+.env
+.env.*
+!.env.example
+
+# ----- Data (keep raw dataset, ignore large derived outputs) -----------------
+data/processed/
+data/interim/
+*.parquet
+*.feather
+*.h5
+
+# ----- Model artefacts (keep the saved pipeline, ignore training artefacts) --
+# Uncomment the line below if you do NOT want to track the model binary in Git.
+# models/
+
+# ----- Logs and temp files ---------------------------------------------------
+*.log
+*.tmp
+*.temp
+logs/
+outputs/
+
+# ----- OS --------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+# Internal notebook development files
+notebooks/_preview/
+notebooks/_append_sections.py

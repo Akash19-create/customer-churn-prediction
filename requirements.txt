@@ -1,0 +1,27 @@
+# requirements.txt
+# Customer Churn Prediction -- Section 14: Streamlit Web Application
+#
+# These are the runtime dependencies for the Streamlit application.
+# Version pins are chosen to match the existing project .venv exactly
+# (confirmed from the installed packages during project inspection):
+#
+#   Python        3.14.5
+#   scikit-learn  1.10.0
+#   xgboost       3.5.0
+#   pandas        3.1.2
+#   numpy         2.5.5
+#
+# The saved model (customer_churn_pipeline.joblib) was serialised with
+# scikit-learn 1.10.0 and xgboost 3.5.0.  Do not downgrade those packages
+# or the pipeline may fail to deserialise.
+
+streamlit>=1.32.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+xgboost==3.5.0
+joblib>=1.3.0
+
+# Testing
+pytest>=7.0.0
+pytest-mock>=3.0.0
