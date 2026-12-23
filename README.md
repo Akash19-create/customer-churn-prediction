@@ -3,7 +3,11 @@
 An end-to-end machine learning project that predicts customer churn for a telecommunications company, with an interactive Streamlit dashboard and SHAP-based explainability.
 
 ---
+## 🚀 Live Demo
 
+**Try the application here:** [Customer Churn Prediction – Live App](https://customer-churn-prediction-5tmitlrwyhcc5srehophpw.streamlit.app/)
+
+Explore customer churn predictions, risk levels, retention suggestions, and SHAP-based explainability.
 ## Table of Contents
 
 - [Project Overview](#project-overview)
