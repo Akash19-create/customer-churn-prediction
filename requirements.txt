@@ -14,7 +14,7 @@
 # The saved model (customer_churn_pipeline.joblib) was serialised with
 # scikit-learn 1.10.0 and xgboost 3.5.0.  Do not downgrade those packages
 # or the pipeline may fail to deserialise.
-
+shap==0.54.1
 streamlit>=1.32.0
 pandas==3.1.2
 numpy==2.5.5
