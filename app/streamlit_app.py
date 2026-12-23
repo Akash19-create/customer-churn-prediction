@@ -502,14 +502,14 @@ def render_shap_explanation(
         for v in chart_df["shap_value"]
     ]
 
-    # Use Streamlit's built-in bar_chart for a dependency-free chart,
-    # or matplotlib for coloured bars if available.
+    # Primary: matplotlib — explicit dependency in requirements.txt so this
+    # path is reliable on Streamlit Community Cloud.
     try:
         import matplotlib
         import matplotlib.pyplot as plt
 
         fig, ax = plt.subplots(figsize=(8, 4))
-        bars = ax.barh(
+        ax.barh(
             chart_df["label"],
             chart_df["shap_value"],
             color=colours,
@@ -526,18 +526,29 @@ def render_shap_explanation(
         st.pyplot(fig)
         plt.close(fig)
 
-    except ImportError:
-        # Fallback: render as a plain table if matplotlib is unavailable
-        st.dataframe(
-            chart_df[["label", "shap_value", "direction"]].rename(
-                columns={
-                    "label": "Feature",
-                    "shap_value": "SHAP Value",
-                    "direction": "Effect",
-                }
-            ),
-            use_container_width=True,
-            hide_index=True,
+    except Exception:
+        # Fallback: Streamlit's built-in bar_chart requires no extra
+        # dependencies and is guaranteed to render on Community Cloud.
+        # Positive SHAP values are shown in one series (red-ish default)
+        # and negative in another so the sign difference is still visible.
+        import pandas as _pd
+
+        pos_df = chart_df[["label", "shap_value"]].copy()
+        pos_df = pos_df.set_index("label")
+
+        # Split into two series so Streamlit can colour them differently
+        pos_series = pos_df["shap_value"].where(pos_df["shap_value"] > 0, 0)
+        neg_series = pos_df["shap_value"].where(pos_df["shap_value"] < 0, 0)
+
+        fallback_df = _pd.DataFrame({
+            "Increases churn risk (+)": pos_series,
+            "Decreases churn risk (-)": neg_series,
+        })
+
+        st.bar_chart(
+            fallback_df,
+            horizontal=True,
+            color=["#e74c3c", "#2ecc71"],
         )
 
     # --- Plain-English summary ---
